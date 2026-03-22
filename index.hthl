@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Para Mary 💛</title>
+<style>
+body {
+  margin: 0;
+  background: linear-gradient(135deg, #ff4da6, #8000ff);
+  overflow: hidden;
+  font-family: Arial, sans-serif;
+}
+
+/* Fondo con corazones */
+.heart {
+  position: absolute;
+  color: pink;
+  font-size: 20px;
+  animation: float 6s linear infinite;
+}
+
+@keyframes float {
+  0% {transform: translateY(100vh);}
+  100% {transform: translateY(-10vh);}
+}
+
+/* Contenedor principal */
+.container {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  text-align: center;
+}
+
+/* Texto */
+h1 {
+  color: gold;
+  font-size: 2.5em;
+}
+
+p {
+  color: white;
+  font-size: 1.3em;
+}
+
+/* Corazón con puntos */
+.heart-shape {
+  position: relative;
+  width: 200px;
+  height: 180px;
+  margin: 20px auto;
+}
+
+.dot {
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  background: gold;
+  border-radius: 50%;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+  <h1>Para Mary 💛</h1>
+  <p>Gracias por tu amistad, eres una persona muy especial 🌼</p>
+  <div class="heart-shape" id="heart"></div>
+  <p>Con cariño 💕</p>
+</div>
+
+<script>
+// Crear corazón con puntos
+const heart = document.getElementById("heart");
+
+for (let t = 0; t < Math.PI * 2; t += 0.1) {
+  let x = 16 * Math.pow(Math.sin(t), 3);
+  let y = -(13 * Math.cos(t) - 5 * Math.cos(2*t) - 2 * Math.cos(3*t) - Math.cos(4*t));
+
+  let dot = document.createElement("div");
+  dot.className = "dot";
+  dot.style.left = (x * 5 + 100) + "px";
+  dot.style.top = (y * 5 + 100) + "px";
+
+  heart.appendChild(dot);
+}
+
+// Corazones flotando
+for (let i = 0; i < 30; i++) {
+  let h = document.createElement("div");
+  h.className = "heart";
+  h.innerHTML = "💖";
+  h.style.left = Math.random() * 100 + "vw";
+  h.style.animationDuration = (Math.random() * 5 + 3) + "s";
+  document.body.appendChild(h);
+}
+</script>
+
+</body>
+</html>
